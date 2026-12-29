@@ -31,3 +31,7 @@ class StrKeyDict(collections.UserDict):
 
     def __setitem__(self, key, item):
         self.data[str(key)] = item
+
+
+if __name__ == "__main__":
+    read_text()

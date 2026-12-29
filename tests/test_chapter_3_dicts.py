@@ -1,5 +1,6 @@
 import collections
 import importlib
+import subprocess
 import sys
 
 import pytest
@@ -126,3 +127,23 @@ def test_str_key_dict_del_with_non_str_key_fails_documented_quirk():
 
 def test_str_key_dict_is_user_dict():
     assert issubclass(dicts.StrKeyDict, collections.UserDict)
+
+
+def test_module_run_as_script_prints_word_index(tmp_path):
+    path = tmp_path / "words.txt"
+    path.write_text("the cat\nThe dog, the end\n", encoding="utf-8")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "serpens.chapter.chapter_3_dicts", str(path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+
+    assert result.stdout == (
+        "cat [(1, 5)]\n"
+        "dog [(2, 5)]\n"
+        "end [(2, 14)]\n"
+        "the [(1, 1), (2, 10)]\n"
+        "The [(2, 1)]\n"
+    )
